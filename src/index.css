@@ -1,0 +1,217 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 199 89% 48%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 199 89% 48%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221 83% 53%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 91.2% 59.8%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 91.2% 59.8%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 85.7% 97.3%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Skill Tree Connections */
+.skill-connector {
+  position: absolute;
+  background-color: #d1d5db;
+  z-index: 0;
+  transition: all 0.3s ease;
+  border-radius: 999px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.skill-connector.active {
+  background-color: rgb(37, 99, 235);
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.6);
+}
+
+/* Domain Specific Connector Colors */
+.skill-connector-se.active {
+  background-color: rgb(37, 99, 235); /* blue-600 */
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.6);
+}
+
+.skill-connector-cs.active {
+  background-color: rgb(22, 163, 74); /* green-600 */
+  box-shadow: 0 0 12px rgba(22, 163, 74, 0.6);
+}
+
+.skill-connector-ai.active {
+  background-color: rgb(147, 51, 234); /* purple-600 */
+  box-shadow: 0 0 12px rgba(147, 51, 234, 0.6);
+}
+
+.skill-connector-ds.active {
+  background-color: rgb(234, 88, 12); /* orange-600 */
+  box-shadow: 0 0 12px rgba(234, 88, 12, 0.6);
+}
+
+.skill-connector-cyber.active {
+  background-color: rgb(220, 38, 38); /* red-600 */
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.6);
+}
+
+/* Domain Colors For Nodes */
+.bg-domain-se {
+  background-color: #4285F4;
+}
+.bg-domain-cs {
+  background-color: #00897B;
+}
+.bg-domain-ai {
+  background-color: #9C27B0;
+}
+.bg-domain-ds {
+  background-color: #F57C00;
+}
+.bg-domain-cyber {
+  background-color: #880E4F;
+}
+
+/* XP Bar Animation */
+@keyframes fill-bar {
+  from { width: 0%; }
+  to { width: var(--fill-percent); }
+}
+
+.xp-fill {
+  animation: fill-bar 1.5s ease forwards;
+}
+
+/* Tooltip animations */
+.tooltip-enter {
+  opacity: 0;
+  transform: scale(0.9);
+}
+.tooltip-enter-active {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 200ms, transform 200ms;
+}
+.tooltip-exit {
+  opacity: 1;
+}
+.tooltip-exit-active {
+  opacity: 0;
+  transition: opacity 100ms;
+}
+
+/* Progress bars for challenges */
+.challenge-progress-bar {
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  background-color: #e5e7eb;
+  margin: 8px 0;
+}
+
+.challenge-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #6366f1);
+  transition: width 0.5s ease;
+}
+
+/* Streak styles */
+.streak-counter {
+  background: linear-gradient(135deg, #ff9d00, #ff4500);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 4px 6px -1px rgba(255, 109, 0, 0.1), 0 2px 4px -1px rgba(255, 109, 0, 0.06);
+}
+
+/* Section highlighting */
+.section-highlight {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.section-highlight::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, rgba(59, 130, 246, 0.05) 0%, rgba(147, 51, 234, 0.05) 100%);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+/* Page indicator colors */
+.page-dashboard { border-color: #3b82f6; }
+.page-skills { border-color: #10b981; }
+.page-insights { border-color: #f59e0b; }
+.page-achievements { border-color: #8b5cf6; }
