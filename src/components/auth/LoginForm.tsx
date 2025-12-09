@@ -26,12 +26,12 @@ const LoginForm: React.FC = () => {
 
     try {
       await login(email, password);
-      
+
       toast({
         title: "Login successful",
         description: "Welcome back to CareerSync!",
       });
-      
+
       // Get user info from localStorage to determine redirect path
       const storedUser = localStorage.getItem('careersync_user');
       if (storedUser) {
@@ -65,10 +65,10 @@ const LoginForm: React.FC = () => {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
-            <Input 
+            <Input
               id="email"
-              type="email" 
-              placeholder="your@email.com" 
+              type="email"
+              placeholder="your@email.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -77,13 +77,16 @@ const LoginForm: React.FC = () => {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <Label htmlFor="password">Password</Label>
-              <a href="#" className="text-sm text-primary hover:underline">
+              <a
+                onClick={() => navigate('/forgot-password')}
+                className="text-sm text-primary hover:underline cursor-pointer"
+              >
                 Forgot password?
               </a>
             </div>
-            <Input 
+            <Input
               id="password"
-              type="password" 
+              type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -97,14 +100,14 @@ const LoginForm: React.FC = () => {
       <CardFooter className="flex flex-col space-y-4">
         <div className="text-sm text-center text-muted-foreground">
           <span>Don't have an account? </span>
-          <a 
-            onClick={() => navigate('/register')} 
+          <a
+            onClick={() => navigate('/register')}
             className="text-primary hover:underline cursor-pointer"
           >
             Sign up
           </a>
         </div>
-        
+
         <div className="text-xs text-center text-muted-foreground mt-4">
           <p>Demo credentials:</p>
           <p>Admin: admin@careersync.com / admin123</p>

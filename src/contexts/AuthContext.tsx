@@ -19,6 +19,8 @@ interface AuthContextType {
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => void;
+  resetPassword: (email: string) => Promise<void>;
+  updatePassword: (password: string) => Promise<void>;
 }
 
 // Create context
@@ -149,7 +151,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         const arr = raw ? JSON.parse(raw) : [];
         const newEntry = { id: safeUser.id || Math.random().toString(36).slice(2), name, email, password: 'supabase', role };
         localStorage.setItem(REGISTERED_USERS_KEY, JSON.stringify([...(Array.isArray(arr) ? arr : []), newEntry]));
-      } catch (_) {}
+      } catch (_) { }
       localStorage.setItem('careersync_user', JSON.stringify(safeUser));
       setUser(safeUser);
       setLoading(false);
@@ -180,9 +182,45 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const logout = () => {
     localStorage.removeItem('careersync_user');
     if (SUPABASE_ENABLED) {
-      supabase.auth.signOut().catch(() => {});
+      supabase.auth.signOut().catch(() => { });
     }
     setUser(null);
+  };
+
+  // Password reset function
+  const resetPassword = async (email: string) => {
+    setLoading(true);
+    if (SUPABASE_ENABLED) {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + '/update-password',
+      });
+      if (error) {
+        setLoading(false);
+        throw new Error(error.message);
+      }
+      setLoading(false);
+      return;
+    }
+    // Mock reset
+    await new Promise(resolve => setTimeout(resolve, 600));
+    setLoading(false);
+  };
+
+  // Update password function
+  const updatePassword = async (password: string) => {
+    setLoading(true);
+    if (SUPABASE_ENABLED) {
+      const { error } = await supabase.auth.updateUser({ password });
+      if (error) {
+        setLoading(false);
+        throw new Error(error.message);
+      }
+      setLoading(false);
+      return;
+    }
+    // Mock update
+    await new Promise(resolve => setTimeout(resolve, 600));
+    setLoading(false);
   };
 
   const contextValue: AuthContextType = {
@@ -190,7 +228,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     loading,
     login,
     register,
-    logout
+    register,
+    logout,
+    resetPassword,
+    updatePassword
   };
 
   return (

@@ -11,6 +11,8 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import ForgotPassword from "./pages/ForgotPassword";
+import UpdatePassword from "./pages/UpdatePassword";
 
 // Student Pages
 import StudentDashboard from "./pages/student/Dashboard";
@@ -34,15 +36,15 @@ const queryClient = new QueryClient();
 // Component to handle redirects based on auth status
 const AuthRedirect = () => {
   const { user } = useAuth();
-  
+
   if (!user) {
     return <Navigate to="/login" replace />;
   }
-  
+
   if (user.role === 'admin') {
     return <Navigate to="/admin/dashboard" replace />;
   }
-  
+
   return <Navigate to="/student/dashboard" replace />;
 };
 
@@ -57,102 +59,104 @@ const App = () => (
             {/* Auth routes */}
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/update-password" element={<UpdatePassword />} />
+
             {/* Homepage redirect */}
             <Route path="/" element={<AuthRedirect />} />
-            
+
             {/* Student routes */}
-            <Route 
-              path="/student/dashboard" 
+            <Route
+              path="/student/dashboard"
               element={
                 <ProtectedRoute requiredRole="student">
                   <StudentDashboard />
                 </ProtectedRoute>
-              } 
+              }
             />
-            <Route 
-              path="/student/skills" 
+            <Route
+              path="/student/skills"
               element={
                 <ProtectedRoute requiredRole="student">
                   <SkillsPage />
                 </ProtectedRoute>
-              } 
+              }
             />
-            <Route 
-              path="/student/insights" 
+            <Route
+              path="/student/insights"
               element={
                 <ProtectedRoute requiredRole="student">
                   <InsightsPage />
                 </ProtectedRoute>
-              } 
+              }
             />
-            <Route 
-              path="/student/achievements" 
+            <Route
+              path="/student/achievements"
               element={
                 <ProtectedRoute requiredRole="student">
                   <AchievementsPage />
                 </ProtectedRoute>
-              } 
+              }
             />
-            <Route 
-              path="/student/profile" 
+            <Route
+              path="/student/profile"
               element={
                 <ProtectedRoute requiredRole="student">
                   <ProfilePage />
                 </ProtectedRoute>
-              } 
+              }
             />
-            <Route 
-              path="/student/courses/:id?" 
+            <Route
+              path="/student/courses/:id?"
               element={
                 <ProtectedRoute requiredRole="student">
                   <div>Courses Page Coming Soon</div>
                 </ProtectedRoute>
-              } 
+              }
             />
-            
+
             {/* Admin routes */}
-            <Route 
-              path="/admin/dashboard" 
+            <Route
+              path="/admin/dashboard"
               element={
                 <ProtectedRoute requiredRole="admin">
                   <AdminDashboard />
                 </ProtectedRoute>
-              } 
+              }
             />
-            <Route 
-              path="/admin/users" 
+            <Route
+              path="/admin/users"
               element={
                 <ProtectedRoute requiredRole="admin">
                   <UsersPage />
                 </ProtectedRoute>
-              } 
+              }
             />
-            <Route 
-              path="/admin/challenges" 
+            <Route
+              path="/admin/challenges"
               element={
                 <ProtectedRoute requiredRole="admin">
                   <ChallengesPage />
                 </ProtectedRoute>
-              } 
+              }
             />
-            <Route 
-              path="/admin/analytics" 
+            <Route
+              path="/admin/analytics"
               element={
                 <ProtectedRoute requiredRole="admin">
                   <AnalyticsPage />
                 </ProtectedRoute>
-              } 
+              }
             />
-            <Route 
-              path="/admin/settings" 
+            <Route
+              path="/admin/settings"
               element={
                 <ProtectedRoute requiredRole="admin">
                   <SettingsPage />
                 </ProtectedRoute>
-              } 
+              }
             />
-            
+
             {/* Catch-all routes */}
             <Route path="*" element={<NotFound />} />
           </Routes>
