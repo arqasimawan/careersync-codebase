@@ -20,6 +20,7 @@ import SkillsPage from "./pages/student/Skills";
 import InsightsPage from "./pages/student/Insights";
 import AchievementsPage from "./pages/student/Achievements";
 import ProfilePage from "./pages/student/Profile";
+import ArticleView from "./pages/student/ArticleView";
 
 // Admin Pages
 import AdminDashboard from "./pages/admin/Dashboard";
@@ -87,6 +88,14 @@ const App = () => (
               element={
                 <ProtectedRoute requiredRole="student">
                   <InsightsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/student/insights/:id"
+              element={
+                <ProtectedRoute requiredRole="student">
+                  <ArticleView />
                 </ProtectedRoute>
               }
             />

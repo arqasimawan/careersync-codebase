@@ -11,7 +11,24 @@ export const mockInsights: InsightProps[] = [
     date: "2025-03-15",
     category: "Artificial Intelligence",
     url: "#",
-    relevance: 9
+    relevance: 9,
+    content: `
+      <h2>The Generative AI Revolution</h2>
+      <p>Generative AI is no longer just a buzzword; it's a fundamental shift in how enterprises operate. From automating mundane tasks to sparking creative innovation, the applications are limitless.</p>
+      
+      <h3>Key Areas of Impact</h3>
+      <p>1. <strong>Content Creation:</strong> Marketing teams are leveraging AI to generate blog posts, social media copy, and ad creatives at scale.</p>
+      <p>2. <strong>Customer Support:</strong> AI-powered chatbots are handling complex queries with human-like empathy and accuracy, reducing wait times significantly.</p>
+      <p>3. <strong>Product Design:</strong> Designers are using generative tools to iterate on prototypes faster than ever before.</p>
+
+      <!-- AD_PLACEHOLDER -->
+
+      <h3>Challenges and Ethical Considerations</h3>
+      <p>While the benefits are clear, organizations must navigate challenges such as data privacy, bias in AI models, and the need for upskilling the workforce to work alongside these new tools.</p>
+      
+      <p>As we move forward, the synergy between human ingenuity and artificial intelligence will define the next era of enterprise innovation.</p>
+    `,
+    imageSrc: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=2600"
   },
   {
     id: "insight-2",
@@ -21,7 +38,28 @@ export const mockInsights: InsightProps[] = [
     date: "2025-02-28",
     category: "Cybersecurity",
     url: "#",
-    relevance: 8
+    relevance: 8,
+    content: `
+       <h2>A Critical Shortage</h2>
+       <p>The cybersecurity landscape is more volatile than ever. Ransomware attacks, phishing schemes, and state-sponsored threats are on the rise, yet the workforce capable of defending against them is not growing fast enough.</p>
+
+       <h3>Why the Gap Exists</h3>
+       <p>Several factors contribute to this disparity:</p>
+       <ul>
+         <li><strong>Rapid Technological Evolution:</strong> Threats evolve faster than training programs can adapt.</li>
+         <li><strong>High Burnout Rates:</strong> Security professionals face immense pressure, leading to high turnover.</li>
+         <li><strong>Lack of Entry-Level Opportunities:</strong> Many roles require years of experience, creating a barrier for new entrants.</li>
+       </ul>
+
+       <!-- AD_PLACEHOLDER -->
+
+       <h3>Bridging the Divide</h3>
+       <p>To address this, the industry must focus on:</p>
+       <p>- <strong>Alternative Education:</strong> Bootcamps and certifications over traditional degrees.</p>
+       <p>- <strong>Automation:</strong> Using AI to handle routine monitoring, freeing up analysts for complex threats.</p>
+       <p>- <strong>Diversity:</strong> Tapping into underrepresented groups to expand the talent pool.</p>
+    `,
+    imageSrc: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=2600"
   },
   {
     id: "insight-3",
@@ -31,7 +69,24 @@ export const mockInsights: InsightProps[] = [
     date: "2025-01-10",
     category: "Software Engineering",
     url: "#",
-    relevance: 7
+    relevance: 7,
+    content: `
+      <h2>The Versatile Developer</h2>
+      <p>In a world where speed to market is everything, full-stack developers are the MVPs. Their ability to work on both the client-side and server-side makes them invaluable assets to any tech team.</p>
+
+      <h3>Dominant Stacks</h3>
+      <p>The MERN (MongoDB, Express, React, Node.js) stack continues to dominate, but we're seeing a rise in:</p>
+      <ul>
+        <li><strong>Next.js + Postgres:</strong> For server-rendered, high-performance applications.</li>
+        <li><strong>T3 Stack:</strong> Focusing on type safety and developer experience.</li>
+      </ul>
+
+      <!-- AD_PLACEHOLDER -->
+
+      <h3>What Recruiters Look For</h3>
+      <p>Beyond coding skills, soft skills like communication, problem-solving, and adaptability are top priorities. The ability to understand the business logic behind the code is what separates a good developer from a great one.</p>
+    `,
+    imageSrc: "https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&q=80&w=2600"
   },
   {
     id: "insight-4",
@@ -41,7 +96,22 @@ export const mockInsights: InsightProps[] = [
     date: "2025-03-05",
     category: "Cloud Computing",
     url: "#",
-    relevance: 9
+    relevance: 9,
+    content: `
+      <h2>The Cloud-Native Era</h2>
+      <p>"Cloud-native" is more than just running code in the cloud; it's about how applications are built and deployed. Microservices, containers, and immutable infrastructure are the pillars of this new standard.</p>
+
+      <h3>Key Technologies</h3>
+      <p><strong>Kubernetes:</strong> The de facto operating system of the cloud.</p>
+      <p><strong>Docker:</strong> Containerization that ensures consistency across environments.</p>
+      <p><strong>Serverless:</strong> Abstracting infrastructure management entirely.</p>
+
+      <!-- AD_PLACEHOLDER -->
+
+      <h3>Benefits for Enterprise</h3>
+      <p>Scalability, resilience, and faster deployment cycles are driving this adoption. Companies that embrace cloud-native principles can innovate faster and respond to market changes with agility.</p>
+    `,
+    imageSrc: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2600"
   },
   {
     id: "insight-5",
@@ -51,7 +121,20 @@ export const mockInsights: InsightProps[] = [
     date: "2025-02-20",
     category: "Data Science",
     url: "#",
-    relevance: 8
+    relevance: 8,
+    content: `
+      <h2>The Foundation of AI</h2>
+      <p>You can't have advanced AI without good data. This realization has shifted the market focus from data scientists (who analyze data) to data engineers (who build the infrastructure to make data usable).</p>
+
+      <h3>The Role of a Data Engineer</h3>
+      <p>They are the plumbers of the data world, ensuring data flows correctly, safely, and efficiently from source to destination. Skills in SQL, Python, Apache Spark, and Kafka are in high demand.</p>
+
+      <!-- AD_PLACEHOLDER -->
+
+      <h3>Advice for Aspirants</h3>
+      <p>If you're looking to break into the data field, focusing on engineering might be your best bet. It offers a structured career path, high salaries, and typically less ambiguity than data science roles.</p>
+    `,
+    imageSrc: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=2600"
   },
   {
     id: "insight-6",
@@ -61,7 +144,20 @@ export const mockInsights: InsightProps[] = [
     date: "2025-03-22",
     category: "Computer Science",
     url: "#",
-    relevance: 6
+    relevance: 6,
+    content: `
+      <h2>The Next Big Leap</h2>
+      <p>Quantum computing promises to solve problems that are currently impossible for classical computers. While still in its infancy, the field is attracting massive investment from governments and private tech giants.</p>
+
+      <h3>Skill Requirements</h3>
+      <p>This is a highly specialized field. A strong background in physics, linear algebra, and quantum mechanics is often required, alongside programming skills in languages like Q# or Python (using libraries like Qiskit).</p>
+
+      <!-- AD_PLACEHOLDER -->
+
+      <h3>Long-Term Outlook</h3>
+      <p>For those willing to invest the time in learning these complex concepts, the payoff could be enormous. Quantum specialists will be the architects of the next revolution in computing.</p>
+    `,
+    imageSrc: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=80&w=2600"
   }
 ];
 

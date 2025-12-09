@@ -2,8 +2,9 @@
 import React from 'react';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { ExternalLink, Calendar, Link } from 'lucide-react';
-import { Button } from '@/components/ui/button'; // Assuming button component is available
+import { ExternalLink, Calendar, Link, BookOpen } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useNavigate } from 'react-router-dom';
 
 export interface InsightProps {
   id: string;
@@ -14,10 +15,12 @@ export interface InsightProps {
   category: string;
   url?: string;
   imageSrc?: string;
+  content?: string;
   relevance: number; // 1-10 scale
 }
 
 const InsightCard: React.FC<InsightProps> = ({
+  id,
   title,
   description,
   source,
@@ -25,10 +28,23 @@ const InsightCard: React.FC<InsightProps> = ({
   category,
   url,
   imageSrc,
+  content,
   relevance
 }) => {
+  const navigate = useNavigate();
+
+  const handleReadClick = (e: React.MouseEvent) => {
+    if (content) {
+      e.preventDefault();
+      navigate(`/student/insights/${id}`);
+    }
+  };
+
   return (
-    <Card className="group flex flex-col h-full overflow-hidden border border-border/50 bg-card/50 backdrop-blur-sm hover:shadow-lg hover:border-primary/20 transition-all duration-300 rounded-xl">
+    <Card
+      className="group flex flex-col h-full overflow-hidden border border-border/50 bg-card/50 backdrop-blur-sm hover:shadow-lg hover:border-primary/20 transition-all duration-300 rounded-xl cursor-pointer"
+      onClick={handleReadClick}
+    >
       <div className="relative h-48 w-full overflow-hidden">
         {imageSrc ? (
           <img
@@ -78,13 +94,18 @@ const InsightCard: React.FC<InsightProps> = ({
             ))}
           </div>
 
-          {url && (
-            <Button variant="ghost" size="sm" className="h-8 text-xs gap-1 hover:text-primary hover:bg-primary/5" asChild>
-              <a href={url} target="_blank" rel="noopener noreferrer">
-                Read Article <ExternalLink className="w-3 h-3" />
+          <Button variant="ghost" size="sm" className="h-8 text-xs gap-1 hover:text-primary hover:bg-primary/5" onClick={(e) => {
+            e.stopPropagation();
+            handleReadClick(e);
+          }}>
+            {content ? (
+              <>Read Article <BookOpen className="w-3 h-3" /></>
+            ) : (
+              <a href={url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1">
+                Read Source <ExternalLink className="w-3 h-3" />
               </a>
-            </Button>
-          )}
+            )}
+          </Button>
         </div>
       </CardFooter>
     </Card>
