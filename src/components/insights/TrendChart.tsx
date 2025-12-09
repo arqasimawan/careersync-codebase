@@ -18,42 +18,62 @@ interface TrendChartProps {
 
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8', '#F55F5F'];
 
-const TrendChart: React.FC<TrendChartProps> = ({ 
-  title, 
-  description, 
-  data, 
-  type 
+const TrendChart: React.FC<TrendChartProps> = ({
+  title,
+  description,
+  data,
+  type
 }) => {
+  if (!data || data.length === 0) {
+    return (
+      <Card className="h-full flex items-center justify-center">
+        <div className="text-muted-foreground">No data available</div>
+      </Card>
+    );
+  }
+
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{title}</CardTitle>
-        <CardDescription>{description}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="h-80">
+    <Card className="shadow-none border-none bg-transparent">
+      {(title || description) && (
+        <CardHeader className="px-0 pt-0">
+          {title && <CardTitle>{title}</CardTitle>}
+          {description && <CardDescription>{description}</CardDescription>}
+        </CardHeader>
+      )}
+      <CardContent className="p-0">
+        <div className="h-80 w-full min-h-[200px]">
           <ResponsiveContainer width="100%" height="100%">
             {type === 'bar' ? (
               <BarChart
                 data={data}
                 margin={{
-                  top: 20,
-                  right: 30,
-                  left: 20,
-                  bottom: 60,
+                  top: 5,
+                  right: 5,
+                  left: -20,
+                  bottom: 0,
                 }}
               >
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis 
-                  dataKey="name" 
-                  angle={-45} 
-                  textAnchor="end" 
-                  height={70}
+                <CartesianGrid strokeDasharray="3 3" vertical={false} opacity={0.3} />
+                <XAxis
+                  dataKey="name"
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fontSize: 12, fill: '#888' }}
+                  dy={10}
                   interval={0}
+                  // Truncate long labels
+                  tickFormatter={(val) => val.length > 10 ? `${val.slice(0, 7)}...` : val}
                 />
-                <YAxis />
-                <Tooltip />
-                <Bar dataKey="value">
+                <YAxis
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fontSize: 12, fill: '#888' }}
+                />
+                <Tooltip
+                  cursor={{ fill: 'transparent' }}
+                  contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
+                />
+                <Bar dataKey="value" radius={[4, 4, 0, 0]}>
                   {data.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={entry.color || COLORS[index % COLORS.length]} />
                   ))}
@@ -65,10 +85,9 @@ const TrendChart: React.FC<TrendChartProps> = ({
                   data={data}
                   cx="50%"
                   cy="50%"
-                  labelLine={true}
-                  label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
+                  innerRadius={60}
                   outerRadius={80}
-                  fill="#8884d8"
+                  paddingAngle={5}
                   dataKey="value"
                 >
                   {data.map((entry, index) => (

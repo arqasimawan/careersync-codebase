@@ -1,8 +1,9 @@
 
 import React from 'react';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Calendar, Link } from 'lucide-react';
+import { Button } from '@/components/ui/button'; // Assuming button component is available
 
 export interface InsightProps {
   id: string;
@@ -27,55 +28,64 @@ const InsightCard: React.FC<InsightProps> = ({
   relevance
 }) => {
   return (
-    <Card className="overflow-hidden h-full flex flex-col">
-      <CardHeader className="pb-2">
-        <div className="flex justify-between items-start mb-2">
-          <CardTitle className="text-lg">{title}</CardTitle>
-          <Badge>{category}</Badge>
-        </div>
-        <CardDescription className="flex justify-between">
-          <span>{source}</span>
-          <span>{date}</span>
-        </CardDescription>
-      </CardHeader>
-      
-      {imageSrc && (
-        <div className="px-6">
-          <div className="h-40 rounded-md overflow-hidden bg-muted">
-            <img 
-              src={imageSrc} 
-              alt={title} 
-              className="w-full h-full object-cover" 
-            />
-          </div>
-        </div>
-      )}
-      
-      <CardContent className="flex-1">
-        <p className="text-sm">{description}</p>
-      </CardContent>
-      
-      <CardFooter className="flex justify-between pt-2 border-t">
-        <div className="flex space-x-1">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <div 
-              key={i} 
-              className={`w-2 h-2 rounded-full ${i < relevance / 2 ? 'bg-primary' : 'bg-muted'}`}
-            />
-          ))}
-        </div>
-        
-        {url && (
-          <a 
-            href={url} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="flex items-center text-xs text-primary hover:underline"
-          >
-            Read more
-            <ExternalLink className="h-3 w-3 ml-1" />
-          </a>
+    <Card className="group flex flex-col h-full overflow-hidden border border-border/50 bg-card/50 backdrop-blur-sm hover:shadow-lg hover:border-primary/20 transition-all duration-300 rounded-xl">
+      <div className="relative h-48 w-full overflow-hidden">
+        {imageSrc ? (
+          <img
+            src={imageSrc}
+            alt={title}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 opacity-20" />
         )}
+        <div className="absolute top-3 left-3">
+          <Badge variant="secondary" className="backdrop-blur-md bg-background/80 hover:bg-background/90 font-medium px-2 py-1 shadow-sm border border-border/20">
+            {category}
+          </Badge>
+        </div>
+      </div>
+
+      <CardHeader className="p-4 pb-2 space-y-2">
+        <div className="flex items-center gap-2 text-xs text-muted-foreground font-medium">
+          <span className="flex items-center gap-1">
+            <Link className="w-3 h-3" /> {source}
+          </span>
+          <span>•</span>
+          <span className="flex items-center gap-1">
+            <Calendar className="w-3 h-3" /> {date}
+          </span>
+        </div>
+        <h3 className="font-bold text-lg leading-tight group-hover:text-primary transition-colors line-clamp-2">
+          {title}
+        </h3>
+      </CardHeader>
+
+      <CardContent className="p-4 pt-1 flex-1">
+        <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed">
+          {description}
+        </p>
+      </CardContent>
+
+      <CardFooter className="p-4 pt-0 mt-auto border-t border-border/50 bg-muted/20">
+        <div className="flex justify-between items-center w-full pt-3">
+          <div className="flex items-center gap-1" title={`Relevance: ${relevance}/10`}>
+            {Array.from({ length: 5 }).map((_, i) => (
+              <div
+                key={i}
+                className={`w-1.5 h-1.5 rounded-full ${i < Math.round(relevance / 2) ? 'bg-primary' : 'bg-muted-foreground/30'}`}
+              />
+            ))}
+          </div>
+
+          {url && (
+            <Button variant="ghost" size="sm" className="h-8 text-xs gap-1 hover:text-primary hover:bg-primary/5" asChild>
+              <a href={url} target="_blank" rel="noopener noreferrer">
+                Read Article <ExternalLink className="w-3 h-3" />
+              </a>
+            </Button>
+          )}
+        </div>
       </CardFooter>
     </Card>
   );
