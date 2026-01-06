@@ -17,7 +17,7 @@ export const DEFAULT_SETTINGS: PlatformSettings = {
   siteName: "CareerSync",
   siteDescription: "A gamified IT upskilling platform for university students",
   enableRegistration: true,
-  requireEmailVerification: true,
+  requireEmailVerification: false,
   enableChallengeSubmissions: true,
   enablePublicProfiles: false,
   maximumXPPerDay: 500,
@@ -36,7 +36,7 @@ function lsGet(key: string): string | null {
     if (typeof window !== "undefined" && window.localStorage) {
       return window.localStorage.getItem(key);
     }
-  } catch (_) {}
+  } catch (_) { }
   return key in memoryStore ? memoryStore[key] : null;
 }
 
@@ -46,7 +46,7 @@ function lsSet(key: string, value: string): void {
       window.localStorage.setItem(key, value);
       return;
     }
-  } catch (_) {}
+  } catch (_) { }
   memoryStore[key] = value;
 }
 

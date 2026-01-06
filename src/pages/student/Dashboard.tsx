@@ -111,7 +111,7 @@ const StudentDashboard: React.FC = () => {
                   <Zap className="w-4 h-4 mr-2 text-yellow-300" />
                   Continue Learning
                 </Button>
-                <Button variant="secondary" className="rounded-full border-none bg-white text-indigo-700 hover:bg-indigo-50" onClick={() => navigate('/student/challenges')}>
+                <Button variant="secondary" className="rounded-full border-none bg-white text-indigo-700 hover:bg-indigo-50" onClick={() => navigate('/student/skills?tab=challenges')}>
                   Explore Challenges
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
@@ -275,7 +275,7 @@ const StudentDashboard: React.FC = () => {
                   <span className="text-xs text-slate-400">{latestInsight?.date}</span>
                 </div>
                 <h3 className="text-xl font-bold mb-2 leading-tight">{latestInsight?.title}</h3>
-                <p className="text-sm text-slate-300 line-clamp-2">{latestInsight?.summary}</p>
+                <p className="text-sm text-slate-300 line-clamp-2">{latestInsight?.description}</p>
               </div>
               <div className="bg-white/10 p-3 rounded-xl shrink-0 ml-4 hidden sm:block">
                 <Lightbulb className="w-6 h-6 text-yellow-300" />
@@ -292,7 +292,7 @@ const StudentDashboard: React.FC = () => {
                 </div>
                 <span className="text-xs text-slate-400">+12 reading</span>
               </div>
-              <Button size="sm" variant="secondary" className="rounded-full text-xs" onClick={() => navigate('/student/insights')}>
+              <Button size="sm" variant="secondary" className="rounded-full text-xs" onClick={() => navigate(`/student/insights/${latestInsight?.id}`)}>
                 Read More
               </Button>
             </div>
